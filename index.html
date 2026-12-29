@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Restart · 48s 视频简历</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#050912;color:#eaf1ff;overflow:hidden;
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body{display:flex;align-items:center;justify-content:center;position:relative}
+#film{width:100%;height:100%;object-fit:contain;display:block;background:#050912}
+#start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;background:rgba(5,9,18,.78);cursor:pointer;z-index:10;transition:opacity .3s}
+#start.hidden{opacity:0;pointer-events:none}
+#start .play{width:76px;height:76px;border-radius:50%;background:rgba(59,130,246,.94);
+  display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 12px 40px rgba(59,130,246,.48)}
+#start b{font-size:20px;letter-spacing:.06em}
+#start span{font-size:12px;color:#93c5fd;text-align:center;padding:0 20px}
+#tools{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;z-index:9;opacity:0;transition:opacity .35s}
+#tools.show{opacity:1}
+#tools button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(147,197,253,.35);
+  background:rgba(13,20,36,.82);color:#eaf1ff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#tools button:hover{background:rgba(30,49,85,.95)}
+#hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;color:#8ba0c4;
+  z-index:9;opacity:0;transition:opacity .35s;pointer-events:none;white-space:nowrap}
+#hint.show{opacity:1}
+@media (max-width:720px){
+  #start .play{width:64px;height:64px;font-size:26px}
+  #start b{font-size:17px}
+  #tools{right:10px;bottom:10px}
+  #tools button{width:36px;height:36px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<video id="film" src="Restart-视频简历.mp4" playsinline preload="auto"></video>
+
+<div id="start">
+  <div class="play">▶</div>
+  <b>Restart · 视频简历</b>
+  <span>点击播放 · 48 秒 · ALL IN AI · 提效产出</span>
+</div>
+
+<div id="tools">
+  <button id="replayBtn" title="重播">↻</button>
+  <button id="muteBtn" title="静音">🔊</button>
+  <button id="fullBtn" title="全屏">⛶</button>
+</div>
+<div id="hint"></div>
+
+<script>
+const v=document.getElementById('film'),start=document.getElementById('start'),tools=document.getElementById('tools');
+let hideTimer=null;
+function showTools(){tools.classList.add('show');clearTimeout(hideTimer);hideTimer=setTimeout(()=>tools.classList.remove('show'),3500);}
+function play(){
+  const p=v.play();
+  if(p&&p.catch)p.catch(()=>{start.classList.remove('hidden');});
+  showTools();
+}
+start.onclick=play;
+v.onclick=()=>{if(v.paused){if(v.ended)v.currentTime=0;play();}else{v.pause();showTools();}};
+v.addEventListener('playing',()=>start.classList.add('hidden'));
+v.addEventListener('ended',()=>{v.pause();showTools();});
+document.getElementById('replayBtn').onclick=()=>{v.currentTime=0;play();};
+document.getElementById('muteBtn').onclick=e=>{v.muted=!v.muted;e.target.textContent=v.muted?'🔇':'🔊';};
+document.getElementById('fullBtn').onclick=()=>{
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(v.requestFullscreen)v.requestFullscreen();
+};
+document.addEventListener('pointermove',showTools);
+/* 桌面端尝试自动播放；手机端受限时显示「点击播放」引导 */
+const p=v.play();
+if(p&&p.catch)p.catch(()=>{start.classList.remove('hidden');});
+</script>
+</body>
+</html>
